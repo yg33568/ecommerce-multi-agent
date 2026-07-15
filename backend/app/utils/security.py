@@ -1,0 +1,15 @@
+"""
+密码哈希工具（直接使用 bcrypt，兼容 bcrypt 5.x）
+"""
+
+import bcrypt
+
+
+def hash_password(password: str) -> str:
+    """对明文密码做 bcrypt 哈希，返回字符串"""
+    return bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
+
+
+def verify_password(plain_password: str, hashed_password: str) -> bool:
+    """验证明文密码与哈希是否匹配"""
+    return bcrypt.checkpw(plain_password.encode("utf-8"), hashed_password.encode("utf-8"))

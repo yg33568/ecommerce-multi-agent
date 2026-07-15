@@ -1,0 +1,39 @@
+2026-07-12 21:01:17.907 | INFO     | Loaded .env from D:\python\ecommerce-multi-agent\backend\.env
+2026-07-12 21:01:17.963 | INFO     | ============================================================
+2026-07-12 21:01:17.963 | INFO     | Olist 数据集导入开始
+2026-07-12 21:01:17.963 | INFO     | 数据库: localhost:5432/ecommerce_agent
+2026-07-12 21:01:17.963 | INFO     | CSV目录: D:\python\ecommerce-multi-agent\backend\data\kaggle_data\olist
+2026-07-12 21:01:17.963 | INFO     | ============================================================
+2026-07-12 21:01:17.963 | INFO     | [DDL] 执行 schema.sql ...
+2026-07-12 21:01:18.056 | INFO     |   [OK] 8 张业务表已就绪
+2026-07-12 21:01:18.056 | INFO     | [1/8] customers <- olist_customers_dataset.csv
+2026-07-12 21:01:18.151 | INFO     |   读取: 99441 行 (全部) (0.1s)
+2026-07-12 21:01:25.685 | INFO     |   [OK] 写入 99441 行 (7.5s)
+2026-07-12 21:01:25.685 | INFO     | [2/8] products <- olist_products_dataset.csv
+2026-07-12 21:01:25.714 | INFO     |   读取: 32951 行 (全部) (0.0s)
+2026-07-12 21:01:26.604 | ERROR    |   [FAIL] products: (psycopg2.errors.CheckViolation) new row for relation "products" violates check constraint "chk_product_weight"
+DETAIL: 
+2026-07-12 21:01:26.604 | INFO     | [3/8] sellers <- olist_sellers_dataset.csv
+2026-07-12 21:01:26.609 | INFO     |   读取: 3095 行 (全部) (0.0s)
+2026-07-12 21:01:26.798 | INFO     |   [OK] 写入 3095 行 (0.2s)
+2026-07-12 21:01:26.798 | INFO     | [4/8] orders <- olist_orders_dataset.csv
+2026-07-12 21:01:27.043 | INFO     |   读取: 99441 行 (全部) (0.2s)
+2026-07-12 21:01:40.915 | INFO     |   [OK] 写入 99441 行 (13.7s)
+2026-07-12 21:01:40.918 | INFO     | [5/8] order_items <- olist_order_items_dataset.csv
+2026-07-12 21:01:41.104 | INFO     |   读取: 112650 行 (全部) (0.2s)
+2026-07-12 21:01:41.735 | ERROR    |   [FAIL] order_items: (psycopg2.errors.ForeignKeyViolation) insert or update on table "order_items" violates foreign key constraint "order_ite
+2026-07-12 21:01:41.735 | INFO     | [6/8] payments <- olist_order_payments_dataset.csv
+2026-07-12 21:01:41.802 | INFO     |   读取: 103886 行 (全部) (0.1s)
+2026-07-12 21:01:43.343 | ERROR    |   [FAIL] payments: (psycopg2.errors.CheckViolation) new row for relation "payments" violates check constraint "chk_payment_value_positive"
+
+2026-07-12 21:01:43.343 | INFO     | [7/8] reviews <- olist_order_reviews_dataset.csv
+2026-07-12 21:01:43.563 | INFO     |   读取: 99224 行 (全部) (0.2s)
+2026-07-12 21:01:43.623 | INFO     |   去重: 99224 -> 98410
+2026-07-12 21:01:54.905 | INFO     |   [OK] 写入 98410 行 (11.3s)
+2026-07-12 21:01:54.910 | INFO     | [8/8] geolocation <- olist_geolocation_dataset.csv
+2026-07-12 21:01:54.937 | INFO     |   读取: 50000 行 (前 50000 行) (0.0s)
+2026-07-12 21:01:58.574 | INFO     |   [OK] 写入 50000 行 (3.6s)
+2026-07-12 21:01:58.574 | INFO     | ============================================================
+2026-07-12 21:01:58.574 | INFO     | 导入完成! 耗时: 40.6s | 成功: 5 | 失败: 3 | 跳过: 0
+2026-07-12 21:01:58.574 | INFO     | 日志文件: D:\python\ecommerce-multi-agent\backend\logs\import_olist_20260712_210117.log
+2026-07-12 21:01:58.574 | INFO     | ============================================================

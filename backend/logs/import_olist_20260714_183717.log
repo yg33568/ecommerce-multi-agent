@@ -1,0 +1,40 @@
+2026-07-14 18:37:17.872 | INFO     | Loaded .env from E:\python项目\ecommerce-multi-agent\backend\.env
+2026-07-14 18:37:17.916 | INFO     | ============================================================
+2026-07-14 18:37:17.916 | INFO     | Olist 数据集导入开始
+2026-07-14 18:37:17.916 | INFO     | 数据库: localhost:5432/ecommerce
+2026-07-14 18:37:17.916 | INFO     | CSV目录: E:\python项目\ecommerce-multi-agent\backend\data\kaggle_data\olist
+2026-07-14 18:37:17.916 | INFO     | ============================================================
+2026-07-14 18:37:17.916 | INFO     | [DDL] 执行 schema.sql ...
+2026-07-14 18:37:17.966 | INFO     |   [OK] 8 张业务表已就绪
+2026-07-14 18:37:17.968 | INFO     | [1/8] customers <- olist_customers_dataset.csv
+2026-07-14 18:37:18.069 | INFO     |   读取: 99441 行 (全部) (0.1s)
+2026-07-14 18:37:31.226 | INFO     |   [OK] 写入 99441 行 (13.1s)
+2026-07-14 18:37:31.231 | INFO     | [2/8] products <- olist_products_dataset.csv
+2026-07-14 18:37:31.258 | INFO     |   读取: 32951 行 (全部) (0.0s)
+2026-07-14 18:37:32.240 | ERROR    |   [FAIL] products: (psycopg2.errors.CheckViolation) 错误:  关系 "products" 的新列违反了检查约束 "chk_product_weight"
+DETAIL:  失败, 行包含(81781c0fed9fe1ad6e8
+2026-07-14 18:37:32.240 | INFO     | [3/8] sellers <- olist_sellers_dataset.csv
+2026-07-14 18:37:32.246 | INFO     |   读取: 3095 行 (全部) (0.0s)
+2026-07-14 18:37:32.504 | INFO     |   [OK] 写入 3095 行 (0.3s)
+2026-07-14 18:37:32.505 | INFO     | [4/8] orders <- olist_orders_dataset.csv
+2026-07-14 18:37:32.764 | INFO     |   读取: 99441 行 (全部) (0.3s)
+2026-07-14 18:37:59.046 | INFO     |   [OK] 写入 99441 行 (26.1s)
+2026-07-14 18:37:59.051 | INFO     | [5/8] order_items <- olist_order_items_dataset.csv
+2026-07-14 18:37:59.212 | INFO     |   读取: 112650 行 (全部) (0.2s)
+2026-07-14 18:38:00.023 | ERROR    |   [FAIL] order_items: (psycopg2.errors.ForeignKeyViolation) 错误:  插入或更新表 "order_items" 违反外键约束 "order_items_product_id_fkey"
+DETAIL:  键值对(produc
+2026-07-14 18:38:00.024 | INFO     | [6/8] payments <- olist_order_payments_dataset.csv
+2026-07-14 18:38:00.092 | INFO     |   读取: 103886 行 (全部) (0.1s)
+2026-07-14 18:38:02.605 | ERROR    |   [FAIL] payments: (psycopg2.errors.CheckViolation) 错误:  关系 "payments" 的新列违反了检查约束 "chk_payment_value_positive"
+DETAIL:  失败, 行包含(19935, 8bcb
+2026-07-14 18:38:02.605 | INFO     | [7/8] reviews <- olist_order_reviews_dataset.csv
+2026-07-14 18:38:02.867 | INFO     |   读取: 99224 行 (全部) (0.3s)
+2026-07-14 18:38:02.943 | INFO     |   去重: 99224 -> 98410
+2026-07-14 18:38:22.777 | INFO     |   [OK] 写入 98410 行 (19.8s)
+2026-07-14 18:38:22.786 | INFO     | [8/8] geolocation <- olist_geolocation_dataset.csv
+2026-07-14 18:38:22.813 | INFO     |   读取: 50000 行 (前 50000 行) (0.0s)
+2026-07-14 18:38:28.299 | INFO     |   [OK] 写入 50000 行 (5.5s)
+2026-07-14 18:38:28.300 | INFO     | ============================================================
+2026-07-14 18:38:28.300 | INFO     | 导入完成! 耗时: 70.4s | 成功: 5 | 失败: 3 | 跳过: 0
+2026-07-14 18:38:28.300 | INFO     | 日志文件: E:\python项目\ecommerce-multi-agent\backend\logs\import_olist_20260714_183717.log
+2026-07-14 18:38:28.300 | INFO     | ============================================================
